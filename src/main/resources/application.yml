@@ -12,7 +12,7 @@ mybatis-plus:
 
 spring:
   application:
-    name: demo
+    name: fifthtech
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/postgres
