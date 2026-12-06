@@ -3,6 +3,7 @@ package com.fifthtech.config;
 import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import org.apache.ibatis.plugin.Interceptor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -31,5 +32,17 @@ public class MybatisPlusConfig {
         pagination.setOverflow(true);
         interceptor.addInnerInterceptor(pagination);
         return interceptor;
+    }
+
+    /**
+     * @description: 注册 SQL 日志拦截器，打印调用位置、实参 SQL 和耗时
+     * @author: RH
+     * @date: 2026/12/6 14:51
+     * @param: []
+     * @return: {@link Interceptor}
+     **/
+    @Bean
+    public Interceptor sqlLogInterceptor() {
+        return new SqlLogInterceptor();
     }
 }
